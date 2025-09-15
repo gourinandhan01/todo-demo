@@ -42,4 +42,5 @@ app.get('/readyz', (req,res)=>res.send('OK'));
 
 // listen on PORT env or 8080 (OpenShift will set PORT)
 const port = process.env.PORT || 8080;
-app.listen(port, ()=>console.log(`Listening on ${port}`));
+const host = '0.0.0.0'; // listen on all interfaces
+app.listen(port, host, () => console.log('Listening on ${host}:${port}'));
